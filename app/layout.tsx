@@ -1,15 +1,17 @@
-import type React from "react"
-import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import "./globals.css"
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import "./globals.css";
+import AuthProvider from "@/components/auth-provider";
+import { Toaster } from "sonner";
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+const _geist = Geist({ subsets: ["latin"] });
+const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Explorador de Exercícios",
-  description: "Explore e descubra exercícios por músculo, parte do corpo ou equipamento",
+  title: "Biblioteca de Exercícios | Fitness App",
+  description:
+    "Explore nossa coleção completa de exercícios e encontre o movimento perfeito para sua rotina de treino.",
   generator: "v0.app",
   icons: {
     icon: [
@@ -28,19 +30,20 @@ export const metadata: Metadata = {
     ],
     apple: "/apple-icon.png",
   },
-}
+};
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="pt-BR">
-      <body className={`font-sans antialiased`}>
-        {children}
+    <html lang="en">
+      <body className="font-sans antialiased">
+        <AuthProvider>{children}</AuthProvider>
+        <Toaster richColors position="top-right" />
         <Analytics />
       </body>
     </html>
-  )
+  );
 }

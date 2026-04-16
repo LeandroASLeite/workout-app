@@ -1,5 +1,3 @@
-const API_URL = "https://www.exercisedb.dev/api/v1";
-
 export async function getMuscles() {
   return {
     data: [
@@ -41,28 +39,4 @@ export async function getEquipments() {
       { name: "outro" },
     ],
   };
-}
-
-export async function getExerciseByMuscle(muscleName: string) {
-  const res = await fetch(`${API_URL}/muscles/${muscleName}/exercises`);
-  if (!res.ok) throw new Error("Erro ao buscar exercícios.");
-  return res.json();
-}
-
-export async function getExerciseByEquipment(equipmentName: string) {
-  const res = await fetch(`${API_URL}/equipments/${equipmentName}/exercises`);
-  if (!res.ok) throw new Error("Erro ao buscar exercícios.");
-  return res.json();
-}
-
-export async function getExerciseByBodyPart(bodyPartName: string) {
-  const res = await fetch(`${API_URL}/bodyparts/${bodyPartName}/exercises`);
-  if (!res.ok) throw new Error("Erro ao buscar exercícios.");
-  return res.json();
-}
-
-export async function getExerciseById(exerciseId: string) {
-  const res = await fetch(`${API_URL}/exercises/${exerciseId}`);
-  if (!res.ok) throw new Error("Erro ao buscar exercício.");
-  return res.json();
 }
